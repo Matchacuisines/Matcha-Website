@@ -168,6 +168,7 @@ async function loadMenu() {
 
 
 function setupMenuFilters() {
+  alert("Matcha filter setup started! 🍵");
   const container = document.querySelector(
     "[data-menu-items], #menu-items, #menu-list"
   );
