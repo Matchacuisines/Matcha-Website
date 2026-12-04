@@ -158,7 +158,3 @@ async function saveMyProfile(event) {
 }
 
 document.addEventListener("DOMContentLoaded", loadMyProfile);
-
-  
-
-
