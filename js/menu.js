@@ -190,8 +190,21 @@ async function loadMenu() {
   }
 
 searchInput.addEventListener("input", () => {
-  console.log("Matcha search is running:", searchInput.value);
-  filterMenu();
+  const term = searchInput.value.trim().toLowerCase();
+  const cards = container.querySelectorAll(".menu-item-card");
+  let matches = 0;
+
+  cards.forEach(card => {
+    const match = card.textContent.toLowerCase().includes(term);
+    card.hidden = !match;
+
+    if (match) matches++;
+  });
+
+  if (resultCount) {
+    resultCount.textContent =
+      `Search test: ${matches} of ${cards.length} items match ✿`;
+  }
 });
   }
 }
