@@ -445,3 +445,93 @@ button:focus-visible,
   }
 }
 
+
+/* ── Member profile header 🍵 ── */
+
+.member-profile-header {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin: 12px 0 30px;
+  padding: 26px;
+  border: 1px solid #e4e9d8;
+  border-radius: 26px;
+  background: linear-gradient(135deg, #f1f5e8, #fff4f1);
+}
+
+.member-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 94px;
+  height: 94px;
+}
+
+#profile-avatar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 4px solid #fffdf8;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 5px 16px rgba(82, 103, 72, 0.15);
+}
+
+.member-avatar-flower {
+  position: absolute;
+  right: -7px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid #fffdf8;
+  border-radius: 50%;
+  background: #dce7d0;
+  color: #526748;
+  font-size: 19px;
+}
+
+.member-profile-intro {
+  min-width: 0;
+}
+
+.member-profile-intro .profile-eyebrow {
+  margin: 0 0 7px;
+}
+
+.member-profile-intro h3 {
+  margin: 0 0 12px;
+  color: #526748;
+  font-size: clamp(1.25rem, 4vw, 1.8rem);
+  overflow-wrap: anywhere;
+}
+
+.member-badge {
+  display: inline-block;
+  padding: 8px 13px;
+  border: 1px solid #dce5d1;
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.85);
+  color: #526748;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .member-profile-header {
+    gap: 16px;
+    padding: 18px;
+  }
+
+  .member-avatar-wrap {
+    width: 72px;
+    height: 72px;
+  }
+
+  .member-avatar-flower {
+    width: 27px;
+    height: 27px;
+    font-size: 16px;
+  }
+}
+
