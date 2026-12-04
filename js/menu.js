@@ -1,4 +1,3 @@
-
 async function loadMenu() {
   const container =
     document.querySelector("#menu-items") ||
@@ -190,7 +189,7 @@ async function loadMenu() {
     }
   }
 
-  searchInput.addEventListener("input", () => {
+searchInput.addEventListener("input", () => {
   console.log("Matcha search is running:", searchInput.value);
   filterMenu();
 });
