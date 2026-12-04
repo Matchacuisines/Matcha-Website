@@ -1,13 +1,9 @@
-
 const availabilityDays = [
-  "monday",
-  "tuesday",
-  "wednesday",
-  "thursday",
-  "friday",
-  "saturday",
-  "sunday"
+  "monday", "tuesday", "wednesday", "thursday",
+  "friday", "saturday", "sunday"
 ];
+
+let currentProfile = null;
 
 async function signInWithDiscord() {
   const { error } = await supabaseClient.auth.signInWithOAuth({
@@ -18,10 +14,7 @@ async function signInWithDiscord() {
     }
   });
 
-  if (error) {
-    showMessage("Discord sign-in couldn't start. Please try again.");
-    console.error("Discord sign-in error:", error);
-  }
+  if (error) showMessage("Discord sign-in couldn't start. Please try again.");
 }
 
 async function signOut() {
@@ -29,7 +22,6 @@ async function signOut() {
 
   if (error) {
     showMessage("We couldn't sign you out. Please try again.");
-    console.error("Sign-out error:", error);
     return;
   }
 
@@ -46,19 +38,20 @@ function showSaveMessage(message) {
   if (status) status.textContent = message;
 }
 
-function setAvailability(availability) {
+function setAvailability(availability = {}) {
   for (const day of availabilityDays) {
     const checkbox = document.querySelector(
       `input[name="availability-day"][value="${day}"]`
     );
     const start = document.getElementById(`${day}-start`);
     const end = document.getElementById(`${day}-end`);
-    const saved = availability?.[day];
+    const saved = availability[day];
+
+    if (!checkbox || !start || !end) continue;
 
     checkbox.checked = Boolean(saved?.available);
-
-    if (saved?.start) start.value = saved.start;
-    if (saved?.end) end.value = saved.end;
+    start.value = saved?.start || "09:00";
+    end.value = saved?.end || "17:00";
   }
 }
 
@@ -69,20 +62,20 @@ function readAvailability() {
     const checkbox = document.querySelector(
       `input[name="availability-day"][value="${day}"]`
     );
-    const start = document.getElementById(`${day}-start`).value;
-    const end = document.getElementById(`${day}-end`).value;
+    const start = document.getElementById(`${day}-start`);
+    const end = document.getElementById(`${day}-end`);
+
+    if (!checkbox || !start || !end) continue;
 
     if (checkbox.checked) {
-      if (!start || !end || start >= end) {
-        throw new Error(
-          `Choose valid start and end times for ${day}.`
-        );
+      if (!start.value || !end.value || start.value >= end.value) {
+        throw new Error(`Choose valid start and end times for ${day}.`);
       }
 
       result[day] = {
         available: true,
-        start,
-        end
+        start: start.value,
+        end: end.value
       };
     } else {
       result[day] = { available: false };
@@ -92,81 +85,131 @@ function readAvailability() {
   return result;
 }
 
+function displayAvailability(availability = {}) {
+  const container = document.querySelector("#profile-availability");
+  if (!container) return;
+
+  const selected = availabilityDays.filter(
+    day => availability[day]?.available
+  );
+
+  if (!selected.length) {
+    container.textContent = "Not added yet";
+    return;
+  }
+
+  container.replaceChildren();
+
+  for (const day of selected) {
+    const item = document.createElement("p");
+    const times = availability[day];
+
+    item.textContent =
+      `${day[0].toUpperCase() + day.slice(1)}: ` +
+      `${times.start}–${times.end}`;
+
+    container.appendChild(item);
+  }
+}
+
+function showProfile() {
+  if (!currentProfile) return;
+
+  const form = document.querySelector("#profile-form");
+  const view = document.querySelector("#profile-view");
+
+  document.querySelector("#roblox-username").value =
+    currentProfile.roblox_username || "";
+
+  document.querySelector("#timezone").value =
+    currentProfile.timezone || "";
+
+  setAvailability(currentProfile.weekly_availability || {});
+
+  document.querySelector("#profile-roblox").textContent =
+    currentProfile.roblox_username || "Not added yet";
+
+  document.querySelector("#profile-timezone").textContent =
+    currentProfile.timezone || "Not selected";
+
+  displayAvailability(currentProfile.weekly_availability || {});
+
+  form.hidden = true;
+  view.hidden = false;
+  showSaveMessage("");
+}
+
 async function loadMyProfile() {
   const form = document.querySelector("#profile-form");
-  const status = document.querySelector("#profile-status");
+  const view = document.querySelector("#profile-view");
 
-  if (!form || !status) return;
+  if (!form || !view) return;
 
   const { data: { session }, error: sessionError } =
     await supabaseClient.auth.getSession();
 
   if (sessionError) {
     showMessage("We couldn't check your account. Please refresh.");
-    console.error(sessionError);
     return;
   }
 
   if (!session) {
     showMessage("You're not signed in yet.");
 
-    const note = document.querySelector("#profile-note");
-    if (note) note.textContent = "Sign in to view and edit your profile.";
-
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = "Sign in with Discord";
     button.addEventListener("click", signInWithDiscord);
-    status.appendChild(button);
+
+    document.querySelector("#profile-status").appendChild(button);
     return;
   }
 
-  const { error: setupError } = await supabaseClient.rpc(
-    "ensure_my_profile"
-  );
+  const { error: setupError } =
+    await supabaseClient.rpc("ensure_my_profile");
 
   if (setupError) {
-    showMessage("We couldn't prepare your profile. Please try again later.");
-    console.error("Profile setup error:", setupError);
+    showMessage("We couldn't prepare your profile. Please try again.");
+    console.error(setupError);
     return;
   }
 
   const { data: profile, error } = await supabaseClient
     .from("profiles")
-    .select("roblox_username, timezone, weekly_availability")
+    .select("discord_id, roblox_username, timezone, weekly_availability")
     .eq("id", session.user.id)
     .single();
 
   if (error) {
     showMessage("We couldn't load your profile. Please refresh.");
-    console.error("Profile loading error:", error);
+    console.error(error);
     return;
   }
 
-  showMessage("You're signed in with Discord. 🌷");
+  currentProfile = profile;
 
-  document.querySelector("#roblox-username").value =
-    profile.roblox_username || "";
+  const discordName =
+    session.user.user_metadata?.full_name ||
+    session.user.user_metadata?.name ||
+    session.user.user_metadata?.custom_claims?.global_name ||
+    "Connected Discord account";
 
-  document.querySelector("#timezone").value =
-    profile.timezone || "";
+  document.querySelector("#profile-discord").textContent = discordName;
+  document.querySelector("#profile-note").textContent =
+    "Your little Matcha Cuisine corner 🌷";
 
-  setAvailability(profile.weekly_availability || {});
+  showMessage("Welcome back! 🌿");
+  showProfile();
 
-  form.hidden = false;
+  document.querySelector("#edit-profile").addEventListener("click", () => {
+    view.hidden = true;
+    form.hidden = false;
+    showSaveMessage("");
+  });
+
+  document.querySelector("#cancel-edit").addEventListener("click", showProfile);
+  document.querySelector("#sign-out").addEventListener("click", signOut);
   form.addEventListener("submit", saveMyProfile);
-
-  const note = document.querySelector("#profile-note");
-  if (note) note.textContent = "Your details are saved to your account.";
-
-  if (!document.querySelector("#sign-out")) {
-    const button = document.createElement("button");
-    button.id = "sign-out";
-    button.type = "button";
-    button.textContent = "Sign out";
-    button.addEventListener("click", signOut);
-    form.appendChild(button);
-  }
 }
 
 async function saveMyProfile(event) {
@@ -177,7 +220,7 @@ async function saveMyProfile(event) {
   const timezone = document.querySelector("#timezone").value;
 
   if (!username || username.length > 20 || !timezone) {
-    showSaveMessage("Enter a Roblox username and choose your timezone.");
+    showSaveMessage("Enter your Roblox username and choose your timezone.");
     return;
   }
 
@@ -193,33 +236,37 @@ async function saveMyProfile(event) {
   saveButton.disabled = true;
   showSaveMessage("Saving your little profile... 🌱");
 
-  const { data: { session }, error: sessionError } =
-    await supabaseClient.auth.getSession();
+  try {
+    const { data: { session }, error: sessionError } =
+      await supabaseClient.auth.getSession();
 
-  if (sessionError || !session) {
-    showSaveMessage("Please sign in again before saving.");
-    saveButton.disabled = false;
-    return;
-  }
+    if (sessionError || !session) {
+      showSaveMessage("Please sign in again before saving.");
+      return;
+    }
 
-  const { error } = await supabaseClient
-    .from("profiles")
-    .update({
-      roblox_username: username,
-      timezone,
-      weekly_availability: availability
-    })
-    .eq("id", session.user.id);
+    const { data, error } = await supabaseClient
+      .from("profiles")
+      .update({
+        roblox_username: username,
+        timezone,
+        weekly_availability: availability
+      })
+      .eq("id", session.user.id)
+      .select("discord_id, roblox_username, timezone, weekly_availability")
+      .single();
 
-  saveButton.disabled = false;
+    if (error) throw error;
 
-  if (error) {
-    showSaveMessage("We couldn't save your changes. Please try again.");
+    currentProfile = data;
+    showProfile();
+    showSaveMessage("Your profile has been saved! 🌷");
+  } catch (error) {
     console.error("Profile save error:", error);
-    return;
+    showSaveMessage("We couldn't save your changes. Please try again.");
+  } finally {
+    saveButton.disabled = false;
   }
-
-  showSaveMessage("Your profile has been saved! 🌷");
 }
 
 document.addEventListener("DOMContentLoaded", loadMyProfile);
