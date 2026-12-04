@@ -168,3 +168,71 @@ button:focus-visible,
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Matcha Cuisine — Menu Café Details 🌷 */
+
+.menu-intro {
+  padding: 24px 0 34px;
+  text-align: center;
+}
+
+.menu-intro h1 {
+  margin: 10px 0;
+}
+
+.menu-intro > p:last-child {
+  margin-inline: auto;
+}
+
+.menu-category-title {
+  margin: 36px 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.menu-item-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.menu-item-card .menu-category {
+  align-self: flex-start;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--pistachio);
+  color: var(--matcha-dark);
+  font-size: 0.76rem;
+}
+
+.menu-item-card .menu-price {
+  margin-top: auto;
+  padding-top: 12px;
+  color: var(--matcha-dark);
+  font-weight: 700;
+}
+
+.menu-item-card .menu-flower {
+  color: #b9848c;
+}
+
+.menu-item-card img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.menu-empty {
+  padding: 28px;
+  border: 1px dashed var(--pink);
+  border-radius: 20px;
+  background: #fffdf9;
+  text-align: center;
+}
+
+.menu-item-card .seasonal-label {
+  display: inline-block;
+  margin-left: 5px;
+  color: #9b777b;
+  font-size: 0.78rem;
+}
+
