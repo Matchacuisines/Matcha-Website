@@ -168,3 +168,32 @@ async function loadMenu() {
 }
 
 document.addEventListener("DOMContentLoaded", loadMenu);
+
+const menuSearch = document.querySelector("#menu-search");
+
+if (menuSearch) {
+  menuSearch.addEventListener("input", () => {
+    const term = menuSearch.value.trim().toLowerCase();
+
+    const cards = document.querySelectorAll(
+      "[data-menu-items] .menu-item-card, #menu-items .menu-item-card, #menu-list .menu-item-card"
+    );
+
+    let matches = 0;
+
+    cards.forEach(card => {
+      const found = card.textContent.toLowerCase().includes(term);
+      card.hidden = !found;
+
+      if (found) matches++;
+    });
+
+    const count = document.querySelector("#menu-result-count");
+
+    if (count) {
+      count.textContent = term
+        ? `${matches} treat${matches === 1 ? "" : "s"} found 🍵`
+        : "";
+    }
+  });
+}
