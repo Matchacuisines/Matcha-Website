@@ -50,7 +50,32 @@ async function loadMenu() {
     }
   }
 
-  container.innerHTML = "";
+container.innerHTML = "";
+
+const searchInput = document.querySelector("#menu-search");
+
+if (searchInput) {
+  searchInput.oninput = () => {
+    const searchTerm = searchInput.value.trim().toLowerCase();
+
+    document.querySelectorAll(".menu-item-card").forEach(card => {
+      const searchableText = card.textContent.toLowerCase();
+      card.hidden = !searchableText.includes(searchTerm);
+    });
+
+    const visibleCount = [
+      ...document.querySelectorAll(".menu-item-card")
+    ].filter(card => !card.hidden).length;
+
+    const resultCount = document.querySelector("#menu-result-count");
+
+    if (resultCount) {
+      resultCount.textContent = searchTerm
+        ? `${visibleCount} menu item${visibleCount === 1 ? "" : "s"} found 🍵`
+        : "";
+    }
+  };
+}
 
   for (const item of items) {
     const card = document.createElement("article");
