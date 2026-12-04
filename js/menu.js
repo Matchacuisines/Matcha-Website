@@ -175,7 +175,10 @@ function setupMenuFilters() {
   const categories = document.querySelector("#menu-categories");
   const resultCount = document.querySelector("#menu-result-count");
 
-  if (!container || !categories) return;
+if (!container || !categories) {
+  alert("Matcha filters couldn't find the menu or category area.");
+  return;
+}
 
   const cards = [...container.querySelectorAll(".menu-item-card")];
   const categoryNames = [
