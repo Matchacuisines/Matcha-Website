@@ -21,17 +21,51 @@
       <p>Your Matcha Cuisine account, all in one place.</p>
     </section>
 
-    <section class="card" aria-labelledby="profile-heading">
-      <div class="menu-flower" aria-hidden="true">✿</div>
-      <h2 id="profile-heading">Welcome to your profile</h2>
-      <p id="profile-status">
-        Your personal account details will appear here once you sign in.
-      </p>
-      <p id="profile-note">
-        Profile editing and account sign-in are being set up.
-      </p>
-    </section>
-  </main>
+
+<section class="card" aria-labelledby="profile-heading">
+  <div class="menu-flower" aria-hidden="true">✿</div>
+  <h2 id="profile-heading">My little profile</h2>
+  <p id="profile-status">Checking your account...</p>
+  <p id="profile-note">
+    Keep your Matcha Cuisine details up to date. 🌷
+  </p>
+
+  <form id="profile-form" hidden>
+    <label for="roblox-username">Roblox username</label>
+    <input
+      id="roblox-username"
+      name="roblox_username"
+      type="text"
+      maxlength="20"
+      autocomplete="off"
+      placeholder="Your Roblox username"
+      required
+    >
+
+    <label for="timezone">Timezone</label>
+    <select id="timezone" name="timezone" required>
+      <option value="">Choose your timezone</option>
+      <option value="America/St_Vincent">Atlantic Time (Saint Vincent)</option>
+      <option value="America/New_York">Eastern Time</option>
+      <option value="America/Chicago">Central Time</option>
+      <option value="America/Denver">Mountain Time</option>
+      <option value="America/Los_Angeles">Pacific Time</option>
+      <option value="Europe/London">United Kingdom</option>
+      <option value="Europe/Paris">Central Europe</option>
+      <option value="Asia/Kolkata">India</option>
+      <option value="Asia/Tokyo">Japan</option>
+      <option value="Australia/Sydney">Eastern Australia</option>
+      <option value="UTC">UTC</option>
+    </select>
+
+    <p id="profile-save-status" role="status"></p>
+
+    <button type="submit" id="save-profile">
+      Save my profile 🌷
+    </button>
+  </form>
+</section>
+
 
   <div data-site-footer></div>
 
