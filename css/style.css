@@ -644,3 +644,67 @@ button:focus-visible,
   border-radius: 12px;
   background: #edf2e3;
 }
+
+
+/* Matcha Menu Search 🌷 */
+.menu-toolbar {
+  max-width: 560px;
+  margin: 0 auto 24px;
+}
+
+.menu-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 15px;
+  border: 1px solid #e4dfd2;
+  border-radius: 18px;
+  background: #fffaf2;
+  box-shadow: 0 5px 18px rgb(82 103 72 / 7%);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.menu-search:focus-within {
+  border-color: #91a878;
+  box-shadow: 0 0 0 4px rgb(145 168 120 / 15%);
+}
+
+.menu-search-icon {
+  color: #71865f;
+  font-size: 27px;
+  line-height: 1;
+}
+
+.menu-search input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #4b5144;
+  font: inherit;
+  font-size: 14px;
+}
+
+.menu-search input::placeholder {
+  color: #a49a8b;
+}
+
+.menu-search-flower {
+  color: #d9a4a9;
+  font-size: 20px;
+}
+
+.menu-result-count {
+  margin: 10px 4px 0;
+  color: #71865f;
+  font-size: 12px;
+  text-align: center;
+}
+
+.menu-item-card[hidden] {
+  display: none !important;
+}
