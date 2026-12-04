@@ -1,25 +1,34 @@
-
 :root {
-  --matcha: #789568;
-  --matcha-dark: #344b35;
-  --matcha-light: #e8efdf;
-  --cream: #fffaf0;
-  --gold: #c9a45c;
-  --text: #354236;
+  --matcha: #91a878;
+  --matcha-dark: #526748;
+  --matcha-light: #eaf0df;
+  --cream: #fffaf2;
+  --gold: #d8b879;
+  --text: #4b5144;
   --white: #ffffff;
-  --radius: 16px;
+
+  --blush: #f6e1e2;
+  --pink: #d9a4a9;
+  --pistachio: #edf2e3;
+  --soft-green: #dce7d0;
+  --border: #eadfd4;
+  --radius: 22px;
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   background: var(--cream);
   color: var(--text);
-  font-family: Arial, sans-serif;
-  line-height: 1.6;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  line-height: 1.75;
 }
 
 a {
@@ -31,71 +40,89 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 18px 6%;
-  background: var(--white);
-  border-bottom: 1px solid #e3e8dc;
+  padding: 20px 6%;
+  background: rgba(255, 250, 242, 0.96);
+  border-bottom: 1px solid var(--border);
 }
 
 .site-brand {
   color: var(--matcha-dark);
-  font-size: 1.25rem;
+  font-family: Georgia, serif;
+  font-size: 1.5rem;
   font-weight: 700;
   text-decoration: none;
+  letter-spacing: -0.04em;
 }
 
 .site-nav {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .nav-link {
-  padding: 8px 12px;
+  padding: 8px 14px;
   border-radius: 999px;
+  color: var(--matcha-dark);
   text-decoration: none;
   transition: background 0.2s ease;
 }
 
 .nav-link:hover,
 .nav-link.is-active {
-  background: var(--matcha-light);
-  color: var(--matcha-dark);
+  background: var(--blush);
 }
 
 .nav-link:focus-visible,
 .site-brand:focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--pink);
   outline-offset: 3px;
 }
 
 .page-container {
-  width: min(1100px, 90%);
+  width: min(1120px, 90%);
   margin: 0 auto;
-  padding: 32px 0;
+  padding: 36px 0;
 }
 
 .site-footer {
-  padding: 24px 6%;
+  padding: 32px 6%;
   background: var(--matcha-dark);
   color: var(--white);
   text-align: center;
 }
 
+.site-footer p {
+  margin: 6px auto;
+}
+
+.site-footer strong {
+  font-family: Georgia, serif;
+  font-size: 1.35rem;
+}
+
 @media (max-width: 640px) {
   .site-header {
-    align-items: flex-start;
+    align-items: center;
     flex-direction: column;
     gap: 12px;
+    padding: 20px 5%;
   }
 
   .site-nav {
+    justify-content: center;
     width: 100%;
-    gap: 6px;
+    gap: 5px;
   }
 
   .nav-link {
     padding: 7px 10px;
     font-size: 0.9rem;
+  }
+
+  .page-container {
+    width: 90%;
+    padding: 26px 0;
   }
 }
