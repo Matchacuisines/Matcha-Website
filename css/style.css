@@ -708,3 +708,45 @@ button:focus-visible,
 .menu-item-card[hidden] {
   display: none !important;
 }
+
+/* Matcha category filters 🍵 */
+.menu-categories {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin: 16px 0 22px;
+}
+
+.menu-category-button {
+  padding: 9px 15px;
+  border: 1px solid #e4dfd2;
+  border-radius: 999px;
+  background: #fffaf2;
+  color: #657557;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.menu-category-button:hover {
+  transform: translateY(-2px);
+  border-color: #91a878;
+}
+
+.menu-category-button.active {
+  border-color: #71865f;
+  background: #71865f;
+  color: #fffaf2;
+  box-shadow: 0 4px 10px rgb(82 103 72 / 15%);
+}
+
+.menu-category-button:focus-visible {
+  outline: 2px solid #d9a4a9;
+  outline-offset: 3px;
+}
+
+.menu-item-card[hidden] {
+  display: none !important;
+}
