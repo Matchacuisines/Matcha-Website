@@ -22,13 +22,57 @@
     </section>
 
 
-<section class="card" aria-labelledby="profile-heading">
+
+<section class="card profile-card" aria-labelledby="profile-heading">
   <div class="menu-flower" aria-hidden="true">✿</div>
-  <h2 id="profile-heading">My little profile</h2>
+  <p class="profile-eyebrow">YOUR LITTLE CORNER</p>
+  <h2 id="profile-heading">My Profile 🌷</h2>
   <p id="profile-status">Checking your account...</p>
   <p id="profile-note">
-    Keep your Matcha Cuisine details up to date. 🌷
+    A little space for all your Matcha Cuisine details.
   </p>
+
+  <div id="profile-view" hidden>
+    <div class="profile-details">
+      <div class="profile-detail">
+        <span>♡ Discord User</span>
+        <strong id="profile-discord">—</strong>
+      </div>
+      <div class="profile-detail">
+        <span>🍵 Roblox Username</span>
+        <strong id="profile-roblox">—</strong>
+      </div>
+      <div class="profile-detail">
+        <span>🌍 Timezone</span>
+        <strong id="profile-timezone">—</strong>
+      </div>
+      <div class="profile-detail">
+        <span>🌿 Weekly Availability</span>
+        <div id="profile-availability">Not added yet</div>
+      </div>
+    </div>
+
+    <section class="profile-subsection">
+      <h3>♡ My Favorites</h3>
+      <div id="profile-favorites">
+        Your favorite menu items will appear here.
+      </div>
+    </section>
+
+    <section class="profile-subsection">
+      <h3>🍵 Recent Orders</h3>
+      <div id="profile-orders">
+        Your recent orders will appear here once ordering is connected.
+      </div>
+    </section>
+
+    <button type="button" id="edit-profile">
+      Edit Profile ✿
+    </button>
+    <button type="button" id="sign-out">
+      Sign Out
+    </button>
+  </div>
 
   <form id="profile-form" hidden>
     <label for="roblox-username">Roblox username</label>
@@ -58,110 +102,52 @@
       <option value="UTC">UTC</option>
     </select>
 
-<fieldset id="weekly-availability">
-  <legend>My weekly availability 🌿</legend>
-  <p>Select the days you're available and set your hours.</p>
+    <fieldset id="weekly-availability">
+      <legend>My weekly availability 🌿</legend>
+      <p>Select the days you're available and set your hours.</p>
 
-  <div class="availability-day">
-    <label>
-      <input type="checkbox" name="availability-day" value="monday">
-      Monday
-    </label>
-    <div class="availability-hours">
-      <label for="monday-start">From</label>
-      <input type="time" id="monday-start" name="monday-start" value="09:00">
-      <label for="monday-end">To</label>
-      <input type="time" id="monday-end" name="monday-end" value="17:00">
-    </div>
-  </div>
-
-  <div class="availability-day">
-    <label>
-      <input type="checkbox" name="availability-day" value="tuesday">
-      Tuesday
-    </label>
-    <div class="availability-hours">
-      <label for="tuesday-start">From</label>
-      <input type="time" id="tuesday-start" name="tuesday-start" value="09:00">
-      <label for="tuesday-end">To</label>
-      <input type="time" id="tuesday-end" name="tuesday-end" value="17:00">
-    </div>
-  </div>
-
-  <div class="availability-day">
-    <label>
-      <input type="checkbox" name="availability-day" value="wednesday">
-      Wednesday
-    </label>
-    <div class="availability-hours">
-      <label for="wednesday-start">From</label>
-      <input type="time" id="wednesday-start" name="wednesday-start" value="09:00">
-      <label for="wednesday-end">To</label>
-      <input type="time" id="wednesday-end" name="wednesday-end" value="17:00">
-    </div>
-  </div>
-
-  <div class="availability-day">
-    <label>
-      <input type="checkbox" name="availability-day" value="thursday">
-      Thursday
-    </label>
-    <div class="availability-hours">
-      <label for="thursday-start">From</label>
-      <input type="time" id="thursday-start" name="thursday-start" value="09:00">
-      <label for="thursday-end">To</label>
-      <input type="time" id="thursday-end" name="thursday-end" value="17:00">
-    </div>
-  </div>
-
-  <div class="availability-day">
-    <label>
-      <input type="checkbox" name="availability-day" value="friday">
-      Friday
-    </label>
-    <div class="availability-hours">
-      <label for="friday-start">From</label>
-      <input type="time" id="friday-start" name="friday-start" value="09:00">
-      <label for="friday-end">To</label>
-      <input type="time" id="friday-end" name="friday-end" value="17:00">
-    </div>
-  </div>
-
-  <div class="availability-day">
-    <label>
-      <input type="checkbox" name="availability-day" value="saturday">
-      Saturday
-    </label>
-    <div class="availability-hours">
-      <label for="saturday-start">From</label>
-      <input type="time" id="saturday-start" name="saturday-start" value="09:00">
-      <label for="saturday-end">To</label>
-      <input type="time" id="saturday-end" name="saturday-end" value="17:00">
-    </div>
-  </div>
-
-  <div class="availability-day">
-    <label>
-      <input type="checkbox" name="availability-day" value="sunday">
-      Sunday
-    </label>
-    <div class="availability-hours">
-      <label for="sunday-start">From</label>
-      <input type="time" id="sunday-start" name="sunday-start" value="09:00">
-      <label for="sunday-end">To</label>
-      <input type="time" id="sunday-end" name="sunday-end" value="17:00">
-    </div>
-  </div>
-</fieldset>
+      <div class="availability-day">
+        <label><input type="checkbox" name="availability-day" value="monday"> Monday</label>
+        <input type="time" id="monday-start" value="09:00" aria-label="Monday start">
+        <input type="time" id="monday-end" value="17:00" aria-label="Monday end">
+      </div>
+      <div class="availability-day">
+        <label><input type="checkbox" name="availability-day" value="tuesday"> Tuesday</label>
+        <input type="time" id="tuesday-start" value="09:00" aria-label="Tuesday start">
+        <input type="time" id="tuesday-end" value="17:00" aria-label="Tuesday end">
+      </div>
+      <div class="availability-day">
+        <label><input type="checkbox" name="availability-day" value="wednesday"> Wednesday</label>
+        <input type="time" id="wednesday-start" value="09:00" aria-label="Wednesday start">
+        <input type="time" id="wednesday-end" value="17:00" aria-label="Wednesday end">
+      </div>
+      <div class="availability-day">
+        <label><input type="checkbox" name="availability-day" value="thursday"> Thursday</label>
+        <input type="time" id="thursday-start" value="09:00" aria-label="Thursday start">
+        <input type="time" id="thursday-end" value="17:00" aria-label="Thursday end">
+      </div>
+      <div class="availability-day">
+        <label><input type="checkbox" name="availability-day" value="friday"> Friday</label>
+        <input type="time" id="friday-start" value="09:00" aria-label="Friday start">
+        <input type="time" id="friday-end" value="17:00" aria-label="Friday end">
+      </div>
+      <div class="availability-day">
+        <label><input type="checkbox" name="availability-day" value="saturday"> Saturday</label>
+        <input type="time" id="saturday-start" value="09:00" aria-label="Saturday start">
+        <input type="time" id="saturday-end" value="17:00" aria-label="Saturday end">
+      </div>
+      <div class="availability-day">
+        <label><input type="checkbox" name="availability-day" value="sunday"> Sunday</label>
+        <input type="time" id="sunday-start" value="09:00" aria-label="Sunday start">
+        <input type="time" id="sunday-end" value="17:00" aria-label="Sunday end">
+      </div>
+    </fieldset>
 
     <p id="profile-save-status" role="status"></p>
-
-    <button type="submit" id="save-profile">
-      Save my profile 🌷
-    </button>
+    <button type="submit" id="save-profile">Save my profile 🌷</button>
+    <button type="button" id="cancel-edit">Cancel</button>
   </form>
 </section>
-
 
   <div data-site-footer></div>
 
