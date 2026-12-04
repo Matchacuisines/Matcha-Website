@@ -190,9 +190,10 @@ async function loadMenu() {
     }
   }
 
-  if (searchInput) {
-    searchInput.addEventListener("input", filterMenu);
-    filterMenu();
+  searchInput.addEventListener("input", () => {
+  console.log("Matcha search is running:", searchInput.value);
+  filterMenu();
+});
   }
 }
 
