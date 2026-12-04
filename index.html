@@ -816,16 +816,25 @@ const SUPABASE_URL = "https://nuccuaicidmbckrcdzad.supabase.co";
 
 <script>
   document.getElementById("discord-sign-in")?.addEventListener("click", async () => {
-    const { error } = await supabaseClient.auth.signInWithOAuth({
-      provider: "discord",
-      options: {
-        redirectTo: window.location.origin + window.location.pathname
-      }
-    });
+    try {
+      const { data, error } = await supabaseClient.auth.signInWithOAuth({
+        provider: "discord",
+        options: {
+          redirectTo: window.location.origin + window.location.pathname
+        }
+      });
 
-    if (error) {
-      alert("Discord sign-in couldn't start. Please try again.");
-      console.error(error);
+      if (error) {
+        alert("Supabase error: " + error.message);
+        console.error("Supabase sign-in error:", error);
+      } else if (data?.url) {
+        window.location.assign(data.url);
+      } else {
+        alert("Supabase did not return a sign-in URL. Please check the browser console.");
+      }
+    } catch (error) {
+      alert("Sign-in error: " + (error?.message || String(error)));
+      console.error("Sign-in exception:", error);
     }
   });
 </script>
