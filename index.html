@@ -632,15 +632,16 @@
           <span class="brand-subtitle">A little taste of jade</span>
         </span>
       </a>
-
-      <div class="nav-links">
-        <a href="#home">Home</a>
-        <a href="#menu">Menu</a>
-        <a href="#how-to-order">How to Order</a>
-        <a class="nav-cta" href="#menu">Explore Menu <span>↗</span></a>
-      </div>
-    </nav>
-  </header>
+      
+<div class="nav-links">
+  <a href="#home">Home</a>
+  <a href="#menu">Menu</a>
+  <a href="#how-to-order">How to Order</a>
+  <a class="nav-cta" href="#menu">Explore Menu <span>↗</span></a>
+  <button class="nav-cta" id="discord-sign-in" type="button">Sign in with Discord</button>
+</div>
+</nav>
+</header>
 
   <main>
     <section class="hero" id="home">
@@ -812,5 +813,22 @@
     SUPABASE_PUBLISHABLE_KEY
   );
 </script>
+
+<script>
+  document.getElementById("discord-sign-in")?.addEventListener("click", async () => {
+    const { error } = await supabaseClient.auth.signInWithOAuth({
+      provider: "discord",
+      options: {
+        redirectTo: window.location.origin + window.location.pathname
+      }
+    });
+
+    if (error) {
+      alert("Discord sign-in couldn't start. Please try again.");
+      console.error(error);
+    }
+  });
+</script>
+
 </body>
 </html>
