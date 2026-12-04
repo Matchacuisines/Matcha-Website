@@ -47,7 +47,7 @@ async function loadMenu() {
       <p><strong>${
         item.currentPrice === null
           ? "Price unavailable"
-          : `${Number(item.currentPrice).toLocaleString()} Matcha Coins`
+          : : `${Number(item.currentPrice).toLocaleString()} BBC`
       }</strong></p>
     </article>
   `).join("");
