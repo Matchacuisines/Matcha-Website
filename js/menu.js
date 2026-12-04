@@ -1,4 +1,3 @@
-
 async function loadMenu() {
   const container =
     document.querySelector("#menu-items") ||
@@ -167,33 +166,91 @@ async function loadMenu() {
   }
 }
 
-document.addEventListener("DOMContentLoaded", loadMenu);
 
-const menuSearch = document.querySelector("#menu-search");
+function setupMenuFilters() {
+  const container = document.querySelector(
+    "[data-menu-items], #menu-items, #menu-list"
+  );
+  const search = document.querySelector("#menu-search");
+  const categories = document.querySelector("#menu-categories");
+  const resultCount = document.querySelector("#menu-result-count");
 
-if (menuSearch) {
-  menuSearch.addEventListener("input", () => {
-    const term = menuSearch.value.trim().toLowerCase();
+  if (!container || !categories) return;
 
-    const cards = document.querySelectorAll(
-      "[data-menu-items] .menu-item-card, #menu-items .menu-item-card, #menu-list .menu-item-card"
-    );
+  const cards = [...container.querySelectorAll(".menu-item-card")];
+  const categoryNames = [
+    ...new Set(
+      cards.map(card =>
+        card.querySelector(".menu-item-category")?.textContent.trim()
+      ).filter(Boolean)
+    )
+  ];
 
+  let activeCategory = "All";
+  categories.innerHTML = "";
+
+  const allCategories = ["All", ...categoryNames];
+
+  function applyFilters() {
+    const term = search?.value.trim().toLowerCase() || "";
     let matches = 0;
 
     cards.forEach(card => {
-      const found = card.textContent.toLowerCase().includes(term);
-      card.hidden = !found;
+      const name = card.querySelector("h3")?.textContent.toLowerCase() || "";
+      const category = card.querySelector(".menu-item-category")
+        ?.textContent.trim() || "";
+      const description = card.querySelector(".menu-item-content")
+        ?.textContent.toLowerCase() || "";
 
-      if (found) matches++;
+      const matchesSearch =
+        `${name} ${description}`.includes(term);
+      const matchesCategory =
+        activeCategory === "All" || category === activeCategory;
+
+      const visible = matchesSearch && matchesCategory;
+      card.hidden = !visible;
+
+      if (visible) matches++;
     });
 
-    const count = document.querySelector("#menu-result-count");
-
-    if (count) {
-      count.textContent = term
-        ? `${matches} treat${matches === 1 ? "" : "s"} found 🍵`
-        : "";
+    if (resultCount) {
+      resultCount.textContent =
+        term || activeCategory !== "All"
+          ? `${matches} treat${matches === 1 ? "" : "s"} found 🍵`
+          : "";
     }
+  }
+
+  allCategories.forEach(name => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "menu-category-button";
+    button.textContent = name;
+    button.setAttribute("aria-pressed", String(name === "All"));
+
+    button.addEventListener("click", () => {
+      activeCategory = name;
+
+      categories.querySelectorAll("button").forEach(item => {
+        const active = item === button;
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+
+      applyFilters();
+    });
+
+    categories.appendChild(button);
   });
+
+  if (search) {
+    search.oninput = applyFilters;
+  }
+
+  applyFilters();
 }
+
+document.addEventListener("DOMContentLoaded", async () => {
+  await loadMenu();
+  setupMenuFilters();
+});
