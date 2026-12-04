@@ -1,4 +1,3 @@
-
 const siteRoot = "/Matcha-Website/";
 
 const navigationLinks = [
@@ -7,9 +6,14 @@ const navigationLinks = [
   {
     label: "Memberships",
     href: `${siteRoot}pages/memberships.html`,
-    flower: "❋"
+    flower: "✿"
   },
-  { label: "Orders", href: `${siteRoot}pages/orders.html`, flower: "✿" }
+  { label: "Orders", href: `${siteRoot}pages/orders.html`, flower: "❋" },
+  {
+    label: "My Profile",
+    href: `${siteRoot}pages/profile.html`,
+    flower: "❀"
+  }
 ];
 
 function renderNavigation(currentPage = "") {
