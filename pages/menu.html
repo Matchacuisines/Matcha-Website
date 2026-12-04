@@ -19,30 +19,26 @@
       <p>Discover your Matcha Cuisine favourites, from everyday treats to seasonal delights.</p>
     </section>
 
-    <section aria-label="Menu items">
-      
-<div class="menu-toolbar">
-  <label class="menu-search">
-    <span aria-hidden="true">⌕</span>
-    <input
-      type="search"
-      id="menu-search"
-      placeholder="Find your favourite treat..."
-      aria-label="Search menu items"
-    >
-  </label>
 
-  <div
-    id="menu-categories"
-    class="menu-categories"
-    aria-label="Filter menu by category"
-  ></div>
+<section aria-label="Menu items">
+  <div class="menu-toolbar">
+    <label class="menu-search">
+      <span class="menu-search-icon" aria-hidden="true">⌕</span>
+      <input
+        type="search"
+        id="menu-search"
+        placeholder="Find your favourite treat..."
+        aria-label="Search menu items"
+      >
+      <span class="menu-search-flower" aria-hidden="true">✿</span>
+    </label>
 
-  <p id="menu-result-count" class="menu-result-count"></p>
-</div>
+    <p id="menu-result-count" class="menu-result-count"></p>
+  </div>
 
-      <div data-menu-items class="card-grid"></div>
-    </section>
+  <div data-menu-items class="card-grid"></div>
+</section>
+
   </main>
 
   <div data-site-footer></div>
