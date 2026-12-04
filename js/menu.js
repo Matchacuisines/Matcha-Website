@@ -145,9 +145,10 @@ async function loadMenu() {
     container.appendChild(card);
 
     const { data: priceData, error: priceError } =
-      await supabaseClient.rpc("get_menu_item_price", {
-        p_item_id: item.id
-      });
+supabaseClient.rpc("get_menu_item_price", {
+  p_menu_item_id: item.id
+});
+
 
     if (priceError) {
       console.error("Price loading error:", priceError);
