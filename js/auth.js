@@ -188,13 +188,26 @@ async function loadMyProfile() {
 
   currentProfile = profile;
 
+  
+  const metadata = session.user.user_metadata || {};
+
   const discordName =
-    session.user.user_metadata?.full_name ||
-    session.user.user_metadata?.name ||
-    session.user.user_metadata?.custom_claims?.global_name ||
+    metadata.global_name ||
+    metadata.full_name ||
+    metadata.name ||
+    metadata.custom_claims?.global_name ||
+    metadata.preferred_username ||
     "Connected Discord account";
 
+  const avatarUrl = metadata.avatar_url || metadata.picture;
+
   document.querySelector("#profile-discord").textContent = discordName;
+  document.querySelector("#profile-display-name").textContent = discordName;
+
+  if (avatarUrl) {
+    document.querySelector("#profile-avatar").src = avatarUrl;
+  }
+
   document.querySelector("#profile-note").textContent =
     "Your little Matcha Cuisine corner 🌷";
 
