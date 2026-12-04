@@ -839,5 +839,21 @@ const SUPABASE_URL = "https://nuccuaicidmbckrcdzad.supabase.co";
   });
 </script>
 
+<script>
+  supabaseClient.auth.getSession().then(({ data, error }) => {
+    if (error) {
+      console.error("Session check failed:", error.message);
+      return;
+    }
+
+    const button = document.getElementById("discord-sign-in");
+
+    if (data.session && button) {
+      button.textContent = "Signed in with Discord ✓";
+      button.disabled = true;
+    }
+  });
+</script>
+
 </body>
 </html>
