@@ -148,15 +148,25 @@ async function loadMenu() {
           favorite.disabled = false;
         }
       });
+      
+const addToCartButton = document.createElement("button");
+addToCartButton.type = "button";
+addToCartButton.className = "add-to-cart-button";
+addToCartButton.textContent = "Add to cart ♡";
+
+addToCartButton.addEventListener("click", async () => {
+  await addMenuItemToCart(item, addToCartButton);
+});
 
       content.append(
-        category,
-        title,
-        image,
-        description,
-        price,
-        favorite
-      );
+  category,
+  title,
+  image,
+  description,
+  price,
+  favorite,
+  addToCartButton
+);
 
       card.appendChild(content);
       container.appendChild(card);
