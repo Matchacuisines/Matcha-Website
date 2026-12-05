@@ -1,0 +1,638 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f5eb">
+  <meta name="description" content="Step into Matcha Cuisine, your little Bloxburg café filled with delightful treats, seasonal favourites, and sweet moments.">
+
+  <title>Matcha Cuisine | A Little Café of Your Own</title>
+
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    :root {
+      --home-cream: #f8f5eb;
+      --home-paper: #fffdf7;
+      --home-green: #617755;
+      --home-deep: #304a35;
+      --home-sage: #e5eadb;
+      --home-pink: #f4e2e1;
+      --home-rose: #b78086;
+      --home-gold: #b89a61;
+      --home-line: #e7dfd0;
+    }
+
+    body {
+      background: var(--home-cream);
+    }
+
+    .home-banner {
+      padding: 9px 16px;
+      background: var(--home-deep);
+      color: #fffaf0;
+      text-align: center;
+      font-size: 0.76rem;
+      letter-spacing: 0.13em;
+    }
+
+    .home-banner span {
+      color: #e5c995;
+      padding: 0 8px;
+    }
+
+    .home-hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: clamp(32px, 6vw, 82px);
+      width: min(1160px, 90%);
+      margin: 0 auto;
+      padding: clamp(55px, 8vw, 100px) 0 85px;
+    }
+
+    .home-copy {
+      position: relative;
+      z-index: 1;
+    }
+
+    .home-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 22px;
+      color: var(--home-green);
+      font-size: 0.77rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .home-eyebrow::before {
+      width: 28px;
+      height: 1px;
+      background: var(--home-gold);
+      content: "";
+    }
+
+    .home-title {
+      max-width: 650px;
+      margin: 0;
+      color: var(--home-deep);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3rem, 6.4vw, 5.5rem);
+      font-weight: 400;
+      letter-spacing: -0.065em;
+      line-height: 1.04;
+    }
+
+    .home-title em {
+      color: var(--home-rose);
+      font-weight: 400;
+    }
+
+    .home-description {
+      max-width: 440px;
+      margin: 25px 0 30px;
+      color: #6e7064;
+      font-size: 1rem;
+      line-height: 1.9;
+    }
+
+    .home-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .home-button {
+      display: inline-flex;
+      min-height: 49px;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 22px;
+      border: 1px solid var(--home-deep);
+      border-radius: 4px;
+      background: var(--home-deep);
+      color: white;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .home-button:hover {
+      transform: translateY(-2px);
+      background: var(--home-green);
+    }
+
+    .home-button-secondary {
+      border-color: var(--home-line);
+      background: transparent;
+      color: var(--home-deep);
+    }
+
+    .home-button-secondary:hover {
+      background: var(--home-paper);
+      color: var(--home-deep);
+    }
+
+    .home-note {
+      margin-top: 24px;
+      color: #858474;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.95rem;
+      font-style: italic;
+    }
+
+    /* Decorative café illustration */
+    .home-art {
+      position: relative;
+      display: grid;
+      min-height: 410px;
+      place-items: center;
+      isolation: isolate;
+    }
+
+    .home-art-halo {
+      position: absolute;
+      z-index: -2;
+      width: min(100%, 390px);
+      aspect-ratio: 1;
+      border: 1px solid #d6d8c5;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 48% 45%, #f7e8d6 0 16%, transparent 16.5%),
+        radial-gradient(circle at 52% 52%, #e7ead9 0 48%, #e0e5d3 48.5% 64%, transparent 64.5%);
+    }
+
+    .home-art-halo::before,
+    .home-art-halo::after {
+      position: absolute;
+      border: 1px solid rgba(184, 154, 97, 0.65);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .home-art-halo::before {
+      inset: 17px;
+    }
+
+    .home-art-halo::after {
+      inset: -12px;
+      border-style: dashed;
+      opacity: 0.7;
+    }
+
+    .home-art-flower {
+      position: absolute;
+      color: var(--home-rose);
+      font-family: Georgia, serif;
+      font-size: 2.3rem;
+    }
+
+    .home-art-flower-one {
+      top: 12%;
+      right: 12%;
+    }
+
+    .home-art-flower-two {
+      bottom: 13%;
+      left: 7%;
+      color: var(--home-gold);
+      font-size: 1.7rem;
+    }
+
+    .home-cup {
+      position: relative;
+      display: flex;
+      width: 205px;
+      height: 225px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 48% 48% 43% 43% / 28% 28% 22% 22%;
+      background: linear-gradient(145deg, #fffdf6, #eee5d4);
+      box-shadow:
+        12px 18px 35px rgba(61, 76, 47, 0.12),
+        inset -9px -8px 20px rgba(174, 153, 119, 0.1);
+      transform: rotate(-5deg);
+    }
+
+    .home-cup-rim {
+      position: absolute;
+      top: -7px;
+      width: 100%;
+      height: 27px;
+      border: 5px solid #e3d6c1;
+      border-radius: 50%;
+      background: #b8c49b;
+    }
+
+    .home-cup-matcha {
+      display: grid;
+      width: 120px;
+      height: 120px;
+      place-items: center;
+      border: 8px solid #f3ebdc;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #c9d6a7, #829b65 75%);
+      color: #fffdf5;
+      font-family: Georgia, serif;
+      font-size: 2.1rem;
+      font-style: italic;
+      box-shadow: inset 0 0 0 1px rgba(48, 74, 53, 0.14);
+    }
+
+    .home-cup-label {
+      margin-top: 12px;
+      color: var(--home-deep);
+      font-family: Georgia, serif;
+      font-size: 0.83rem;
+      letter-spacing: 0.12em;
+    }
+
+    .home-floating-card {
+      position: absolute;
+      right: -1%;
+      bottom: 11%;
+      width: 165px;
+      padding: 15px 17px;
+      border: 1px solid rgba(231, 223, 208, 0.9);
+      background: var(--home-paper);
+      box-shadow: 0 12px 32px rgba(48, 74, 53, 0.08);
+      transform: rotate(4deg);
+    }
+
+    .home-floating-card small {
+      display: block;
+      color: var(--home-rose);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .home-floating-card strong {
+      display: block;
+      margin-top: 5px;
+      color: var(--home-deep);
+      font-family: Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 400;
+    }
+
+    .home-divider {
+      width: min(1160px, 90%);
+      height: 1px;
+      margin: 0 auto;
+      background: var(--home-line);
+    }
+
+    .home-explore {
+      width: min(1160px, 90%);
+      margin: 0 auto;
+      padding: 76px 0 90px;
+    }
+
+    .home-section-heading {
+      max-width: 580px;
+      margin: 0 auto 38px;
+      text-align: center;
+    }
+
+    .home-section-heading .home-eyebrow {
+      justify-content: center;
+      margin-bottom: 13px;
+    }
+
+    .home-section-heading h2 {
+      margin: 0;
+      color: var(--home-deep);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.1rem, 4vw, 3.3rem);
+      font-weight: 400;
+      letter-spacing: -0.045em;
+      line-height: 1.2;
+    }
+
+    .home-section-heading p:last-child {
+      margin: 15px auto 0;
+      color: #77776b;
+      line-height: 1.8;
+    }
+
+    .home-destinations {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 19px;
+    }
+
+    .home-destination {
+      display: flex;
+      min-height: 230px;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 27px;
+      border: 1px solid var(--home-line);
+      background: var(--home-paper);
+      color: inherit;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .home-destination:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(48, 74, 53, 0.07);
+    }
+
+    .home-destination:nth-child(2) {
+      background: #f4e7e4;
+      border-color: #eddbd8;
+    }
+
+    .home-destination:nth-child(3) {
+      background: #e8eddf;
+      border-color: #dce4d2;
+    }
+
+    .home-destination-symbol {
+      margin-bottom: 20px;
+      color: var(--home-rose);
+      font-family: Georgia, serif;
+      font-size: 1.65rem;
+    }
+
+    .home-destination:nth-child(3) .home-destination-symbol {
+      color: var(--home-green);
+    }
+
+    .home-destination h3 {
+      margin: 0;
+      color: var(--home-deep);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.55rem;
+      font-weight: 400;
+    }
+
+    .home-destination p {
+      margin: 9px 0 22px;
+      color: #727568;
+      font-size: 0.91rem;
+      line-height: 1.8;
+    }
+
+    .home-destination-link {
+      margin-top: auto;
+      color: var(--home-deep);
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    .home-closing {
+      width: min(1160px, 90%);
+      margin: 0 auto 75px;
+      padding: 42px 24px;
+      border: 1px solid #e8dfca;
+      background: linear-gradient(120deg, #eeeedd, #f8e9e5);
+      text-align: center;
+    }
+
+    .home-closing p {
+      margin: 0 0 9px;
+      color: var(--home-rose);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .home-closing h2 {
+      margin: 0 0 22px;
+      color: var(--home-deep);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      font-weight: 400;
+    }
+
+    @media (max-width: 760px) {
+      .home-hero {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding-top: 55px;
+        padding-bottom: 52px;
+      }
+
+      .home-copy {
+        text-align: center;
+      }
+
+      .home-eyebrow {
+        justify-content: center;
+      }
+
+      .home-title {
+        font-size: clamp(3rem, 12vw, 4.5rem);
+      }
+
+      .home-description {
+        margin-inline: auto;
+      }
+
+      .home-actions {
+        justify-content: center;
+      }
+
+      .home-note {
+        margin-top: 19px;
+      }
+
+      .home-art {
+        min-height: 350px;
+        margin-top: 3px;
+      }
+
+      .home-art-halo {
+        width: min(82vw, 340px);
+      }
+
+      .home-cup {
+        width: 170px;
+        height: 190px;
+      }
+
+      .home-cup-matcha {
+        width: 103px;
+        height: 103px;
+      }
+
+      .home-floating-card {
+        right: 0;
+        bottom: 7%;
+        width: 145px;
+      }
+
+      .home-explore {
+        padding: 58px 0 65px;
+      }
+
+      .home-destinations {
+        grid-template-columns: 1fr;
+        gap: 13px;
+      }
+
+      .home-destination {
+        min-height: auto;
+        padding: 24px;
+      }
+
+      .home-destination-symbol {
+        margin-bottom: 10px;
+      }
+
+      .home-closing {
+        margin-bottom: 45px;
+        padding: 35px 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .home-button,
+      .home-destination {
+        transition: none;
+      }
+
+      .home-button:hover,
+      .home-destination:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="home-banner">
+    <span>✧</span> A LITTLE SWEETNESS, A LOT OF LOVE <span>✧</span>
+  </div>
+
+  <div data-site-navigation data-current-page="Home"></div>
+
+  <main>
+    <section class="home-hero">
+      <div class="home-copy">
+        <p class="home-eyebrow">Your little Bloxburg café</p>
+
+        <h1 class="home-title">
+          A little world of <em>Matcha magic.</em>
+        </h1>
+
+        <p class="home-description">
+          Discover delightful treats, seasonal favourites,
+          and the little moments that make our café feel like home.
+          There's always something sweet waiting for you.
+        </p>
+
+        <div class="home-actions">
+          <a class="home-button" href="pages/menu.html">
+            Explore the menu <span aria-hidden="true">&nbsp;↗</span>
+          </a>
+
+          <a class="home-button home-button-secondary"
+             href="pages/memberships.html">
+            Discover memberships
+          </a>
+        </div>
+
+        <p class="home-note">
+          Made with love, shared with a little matcha magic.
+        </p>
+      </div>
+
+      <div class="home-art" role="img"
+           aria-label="A decorative illustration of a matcha cup in a soft sage and cream palette">
+        <div class="home-art-halo"></div>
+        <span class="home-art-flower home-art-flower-one"
+              aria-hidden="true">✿</span>
+        <span class="home-art-flower home-art-flower-two"
+              aria-hidden="true">✧</span>
+
+        <div class="home-cup">
+          <div class="home-cup-rim"></div>
+          <div class="home-cup-matcha">M</div>
+          <div class="home-cup-label">MATCHA CUISINE</div>
+        </div>
+
+        <div class="home-floating-card" aria-hidden="true">
+          <small>A little reminder</small>
+          <strong>Sweet moments live here ♡</strong>
+        </div>
+      </div>
+    </section>
+
+    <div class="home-divider"></div>
+
+    <section class="home-explore">
+      <div class="home-section-heading">
+        <p class="home-eyebrow">A place for every little treat</p>
+        <h2>Your Matcha corner</h2>
+        <p>
+          Whether you're looking for something delicious,
+          exploring membership perks, or checking on your orders,
+          your next little adventure starts here.
+        </p>
+      </div>
+
+      <div class="home-destinations">
+        <a class="home-destination" href="pages/menu.html">
+          <span class="home-destination-symbol"
+                aria-hidden="true">✿</span>
+          <h3>The Menu</h3>
+          <p>
+            Browse our treats, discover seasonal favourites,
+            and find something you'll love.
+          </p>
+          <span class="home-destination-link">Find your favourite →</span>
+        </a>
+
+        <a class="home-destination" href="pages/memberships.html">
+          <span class="home-destination-symbol"
+                aria-hidden="true">✧</span>
+          <h3>Memberships</h3>
+          <p>
+            Explore our membership tiers and discover
+            the perks that come with each one.
+          </p>
+          <span class="home-destination-link">Discover your tier →</span>
+        </a>
+
+        <a class="home-destination" href="pages/orders.html">
+          <span class="home-destination-symbol"
+                aria-hidden="true">❀</span>
+          <h3>Your Orders</h3>
+          <p>
+            Visit your order page and continue your
+            Matcha Cuisine experience.
+          </p>
+          <span class="home-destination-link">Visit orders →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="home-closing">
+      <p>A little café, a lot of heart</p>
+      <h2>Your next sweet moment awaits.</h2>
+      <a class="home-button" href="pages/menu.html">
+        Let's find your treat <span aria-hidden="true">&nbsp;♡</span>
+      </a>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+
+  <script src="js/navigation.js"></script>
+  <script src="js/components.js"></script>
+</body>
+</html>
