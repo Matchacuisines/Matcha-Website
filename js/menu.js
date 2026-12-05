@@ -57,15 +57,7 @@ async function loadMenu() {
       card.className = "menu-item-card";
       card.dataset.category = item.category || "Matcha Cuisine";
 
-      if (item.image_url) {
-        const image = document.createElement("img");
-        image.className = "menu-item-image";
-        image.src = item.image_url;
-        image.alt = item.name;
-        image.loading = "lazy";
-        card.appendChild(image);
-      }
-
+      
       const content = document.createElement("div");
       content.className = "menu-item-content";
 
@@ -75,6 +67,17 @@ async function loadMenu() {
 
       const title = document.createElement("h3");
       title.textContent = item.name;
+
+      const image = document.createElement("img");
+      image.className = "menu-item-image";
+      image.alt = item.name;
+      image.loading = "lazy";
+
+      if (item.image_url) {
+        image.src = item.image_url;
+      } else {
+        image.hidden = true;
+      }
 
       const description = document.createElement("p");
       description.textContent = item.description || "";
@@ -87,10 +90,12 @@ async function loadMenu() {
       favorite.type = "button";
       favorite.className = "favorite-button";
       favorite.dataset.itemId = item.id;
+
       favorite.setAttribute(
         "aria-pressed",
         String(favoriteIds.has(Number(item.id)))
       );
+
       favorite.textContent = favoriteIds.has(Number(item.id))
         ? "♥ Favorited"
         : "♡ Add to Favorites";
@@ -147,6 +152,7 @@ async function loadMenu() {
       content.append(
         category,
         title,
+        image,
         description,
         price,
         favorite
