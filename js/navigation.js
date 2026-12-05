@@ -28,7 +28,8 @@ function renderNavigation(currentPage = "") {
           ${active ? 'aria-current="page"' : ""}
         >
           <span class="nav-flower" aria-hidden="true">${flower}</span>
-          ${label}
+${label}
+${label === "Cart" ? '<span data-cart-count hidden>0</span>' : ""}
         </a>
       `;
     })
