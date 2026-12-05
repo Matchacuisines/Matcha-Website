@@ -762,3 +762,15 @@ button:focus-visible,
   object-position: center;
   background: transparent;
 }
+
+/* Center food images in menu cards */
+.menu-item-image {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  height: 190px;
+  margin: 12px auto;
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
+}
