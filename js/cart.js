@@ -238,33 +238,49 @@ function renderCartPage() {
   totalElement.textContent = formatCartPrice(total);
 }
 
+
 document.addEventListener("click", event => {
   const button = event.target.closest("[data-cart-action]");
-  if (!button) return;
+  if (!button || button.dataset.cartAction !== "remove") return;
 
-  const action = button.dataset.cartAction;
   const itemId = button.dataset.itemId;
   const cart = getCartItems();
-  const item = cart.find(entry => String(entry.id) === String(itemId));
+
+  saveCartItems(
+    cart.filter(item => String(item.id) !== String(itemId))
+  );
+
+  renderCartPage();
+});
+
+document.addEventListener("change", event => {
+  const input = event.target.closest("[data-cart-quantity]");
+  if (!input) return;
+
+  const itemId = input.dataset.itemId;
+  const requestedQuantity = Number(input.value);
+  const cart = getCartItems();
+
+  const item = cart.find(
+    entry => String(entry.id) === String(itemId)
+  );
 
   if (!item) return;
 
-  if (action === "increase") {
-    item.quantity = Number(item.quantity || 1) + 1;
-  } else if (action === "decrease") {
-    item.quantity = Number(item.quantity || 1) - 1;
-
-    if (item.quantity <= 0) {
-      saveCartItems(cart.filter(entry => String(entry.id) !== String(itemId)));
-      renderCartPage();
-      return;
-    }
-  } else if (action === "remove") {
-    saveCartItems(cart.filter(entry => String(entry.id) !== String(itemId)));
-    renderCartPage();
+  if (
+    !Number.isInteger(requestedQuantity) ||
+    requestedQuantity < 1 ||
+    requestedQuantity > 20
+  ) {
+    input.value = String(
+      Math.min(20, Math.max(1, Number(item.quantity) || 1))
+    );
+    input.setCustomValidity("Enter a whole number from 1 to 20.");
+    input.reportValidity();
     return;
   }
 
+  item.quantity = requestedQuantity;
   saveCartItems(cart);
   renderCartPage();
 });
