@@ -750,3 +750,15 @@ button:focus-visible,
 .menu-item-card[hidden] {
   display: none !important;
 }
+
+/* Matcha Cuisine — centered transparent food PNGs */
+.menu-item-image {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  height: 190px;
+  margin: 0 auto;
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
+}
