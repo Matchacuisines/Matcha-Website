@@ -190,42 +190,27 @@ function renderCartPage() {
 
     
     const controls = document.createElement("div");
-    controls.className = "cart-quantity-controls";
+controls.className = "cart-quantity-controls";
 
-    const quantityLabel = document.createElement("label");
-    quantityLabel.className = "cart-quantity-label";
-    quantityLabel.appendChild(document.createTextNode("Qty "));
+const quantityInput = document.createElement("input");
+quantityInput.type = "number";
+quantityInput.className = "cart-quantity-input";
+quantityInput.min = "1";
+quantityInput.max = "20";
+quantityInput.step = "1";
+quantityInput.value = String(cartItem.quantity);
+quantityInput.setAttribute("aria-label", `Quantity for ${item.name}`);
+quantityInput.dataset.cartQuantity = "true";
+quantityInput.dataset.itemId = String(item.id);
 
-    const quantityInput = document.createElement("input");
-    quantityInput.type = "number";
-    quantityInput.className = "cart-quantity-input";
-    quantityInput.min = "1";
-    quantityInput.max = "20";
-    quantityInput.step = "1";
-    quantityInput.value = String(quantity);
-    quantityInput.inputMode = "numeric";
-    quantityInput.dataset.cartQuantity = "true";
-    quantityInput.dataset.itemId = item.id;
-    quantityInput.setAttribute(
-      "aria-label",
-      `Quantity of ${item.name}, maximum 20`
-    );
+const removeButton = document.createElement("button");
+removeButton.type = "button";
+removeButton.className = "cart-remove";
+removeButton.textContent = "Remove";
+removeButton.dataset.removeCartItem = String(item.id);
 
-    quantityInput.addEventListener("input", () => {
-      quantityInput.setCustomValidity("");
-    });
-
-    quantityLabel.appendChild(quantityInput);
-
-    const remove = document.createElement("button");
-    remove.type = "button";
-    remove.className = "cart-remove";
-    remove.textContent = "Remove";
-    remove.dataset.cartAction = "remove";
-    remove.dataset.itemId = item.id;
-
-    controls.append(quantityLabel, remove);
-    details.append(name, unitPrice, controls);
+controls.append(quantityInput, removeButton);
+details.append(name, unitPrice, controls);
 
     const linePrice = document.createElement("strong");
     linePrice.className = "cart-line-price";
