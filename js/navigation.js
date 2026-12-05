@@ -1,8 +1,8 @@
 const siteRoot = "/Matcha-Website/";
 
 const navigationLinks = [
-  { label: "Home", href: siteRoot, flower: "✿" },
-  { label: "Menu", href: `${siteRoot}pages/menu.html`, flower: "❀" },
+  { label: "Orders", href: `${siteRoot}pages/orders.html`, flower: "❋" },
+{ label: "Cart", href: `${siteRoot}pages/cart.html`, flower: "♡" },
   {
     label: "Memberships",
     href: `${siteRoot}pages/memberships.html`,
