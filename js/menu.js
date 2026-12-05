@@ -1,4 +1,3 @@
-
 async function loadMenu() {
   const container = document.querySelector("[data-menu-items]");
   const search = document.querySelector("#menu-search");
@@ -86,19 +85,22 @@ async function loadMenu() {
       price.className = "menu-item-price";
       price.textContent = "Loading price...";
 
+      
+      // Heart-only favorites button
       const favorite = document.createElement("button");
       favorite.type = "button";
       favorite.className = "favorite-button";
       favorite.dataset.itemId = item.id;
 
-      favorite.setAttribute(
-        "aria-pressed",
-        String(favoriteIds.has(Number(item.id)))
-      );
+      const initiallyFavorite = favoriteIds.has(Number(item.id));
 
-      favorite.textContent = favoriteIds.has(Number(item.id))
-        ? "♥ Favorited"
-        : "♡ Add to Favorites";
+      favorite.textContent = initiallyFavorite ? "♥" : "♡";
+      favorite.setAttribute("aria-pressed", String(initiallyFavorite));
+      favorite.setAttribute(
+        "aria-label",
+        initiallyFavorite ? "Remove from favorites" : "Add to favorites"
+      );
+      favorite.title = favorite.getAttribute("aria-label");
 
       favorite.addEventListener("click", async () => {
         favorite.disabled = true;
@@ -109,16 +111,16 @@ async function loadMenu() {
           } = await supabaseClient.auth.getSession();
 
           if (!currentSession) {
-            favorite.textContent = "Sign in to save ♡";
+            favorite.title = "Please sign in to save favorites";
             return;
           }
 
-          const isFavorite =
+          const wasFavorite =
             favorite.getAttribute("aria-pressed") === "true";
 
           let error;
 
-          if (isFavorite) {
+          if (wasFavorite) {
             ({ error } = await supabaseClient
               .from("profile_favorites")
               .delete()
@@ -135,38 +137,81 @@ async function loadMenu() {
 
           if (error) throw error;
 
-          const nowFavorite = !isFavorite;
+          const isFavorite = !wasFavorite;
 
-          favorite.setAttribute("aria-pressed", String(nowFavorite));
-          favorite.textContent = nowFavorite
-            ? "♥ Favorited"
-            : "♡ Add to Favorites";
+          favorite.textContent = isFavorite ? "♥" : "♡";
+          favorite.setAttribute("aria-pressed", String(isFavorite));
+          favorite.setAttribute(
+            "aria-label",
+            isFavorite ? "Remove from favorites" : "Add to favorites"
+          );
+          favorite.title = favorite.getAttribute("aria-label");
         } catch (error) {
           console.error("Favorite update error:", error);
-          favorite.textContent = "Couldn't save — try again";
+          favorite.title = "Couldn't update favorite. Please try again.";
         } finally {
           favorite.disabled = false;
         }
       });
-      
-const addToCartButton = document.createElement("button");
-addToCartButton.type = "button";
-addToCartButton.className = "add-to-cart-button";
-addToCartButton.textContent = "Add to cart ♡";
 
-addToCartButton.addEventListener("click", async () => {
-  await addMenuItemToCart(item, addToCartButton);
-});
+      // Quantity input: whole numbers from 1 to 20
+      const purchaseControls = document.createElement("div");
+      purchaseControls.className = "menu-purchase-controls";
+
+      const quantityLabel = document.createElement("label");
+      quantityLabel.className = "menu-quantity-label";
+      quantityLabel.appendChild(document.createTextNode("Qty "));
+
+      const quantityInput = document.createElement("input");
+      quantityInput.type = "number";
+      quantityInput.className = "menu-quantity-input";
+      quantityInput.min = "1";
+      quantityInput.max = "20";
+      quantityInput.step = "1";
+      quantityInput.value = "1";
+      quantityInput.inputMode = "numeric";
+      quantityInput.setAttribute("aria-label", `Quantity of ${item.name}`);
+
+      quantityInput.addEventListener("input", () => {
+        quantityInput.setCustomValidity("");
+      });
+
+      quantityLabel.appendChild(quantityInput);
+
+      const addToCartButton = document.createElement("button");
+      addToCartButton.type = "button";
+      addToCartButton.className = "add-to-cart-button";
+      addToCartButton.textContent = "Add to cart ♡";
+
+      addToCartButton.addEventListener("click", async () => {
+        const quantity = Number(quantityInput.value);
+
+        if (
+          !Number.isInteger(quantity) ||
+          quantity < 1 ||
+          quantity > 20
+        ) {
+          quantityInput.setCustomValidity(
+            "Enter a whole number from 1 to 20."
+          );
+          quantityInput.reportValidity();
+          return;
+        }
+
+        await addMenuItemToCart(item, addToCartButton, quantity);
+      });
+
+      purchaseControls.append(quantityLabel, addToCartButton);
 
       content.append(
-  category,
-  title,
-  image,
-  description,
-  price,
-  favorite,
-  addToCartButton
-);
+        category,
+        title,
+        image,
+        description,
+        price,
+        favorite,
+        purchaseControls
+      );
 
       card.appendChild(content);
       container.appendChild(card);
