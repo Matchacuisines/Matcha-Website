@@ -9,7 +9,7 @@ const navigationLinks = [
     flower: "✿"
   },
   { label: "Orders", href: `${siteRoot}pages/orders.html`, flower: "❋" },
-  {
+{ label: "Cart", href: `${siteRoot}pages/cart.html`, flower: "♡" },
     label: "My Profile",
     href: `${siteRoot}pages/profile.html`,
     flower: "❀"
