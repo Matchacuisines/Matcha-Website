@@ -903,3 +903,50 @@ button:disabled {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Matcha Cuisine shopping cart */
+.add-to-cart-button {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  margin-top: 10px;
+  padding: 10px 14px;
+  border: 1px solid #304a35;
+  border-radius: 8px;
+  background: #304a35;
+  color: #fffdf7;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.add-to-cart-button:hover {
+  background: #617755;
+  transform: translateY(-1px);
+}
+
+.add-to-cart-button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+  transform: none;
+}
+
+[data-cart-count] {
+  display: inline-flex;
+  min-width: 20px;
+  height: 20px;
+  align-items: center;
+  justify-content: center;
+  margin-left: 4px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #304a35;
+  color: #fffdf7;
+  font-size: 0.72rem;
+  line-height: 1;
+}
+
+[data-cart-count][hidden] {
+  display: none;
+}
