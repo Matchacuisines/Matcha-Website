@@ -1,4 +1,3 @@
-
 async function loadMenu() {
   const container =
     document.querySelector("[data-menu-items]") ||
@@ -299,9 +298,10 @@ function setupMenuFilters() {
 async function startMenu() {
   try {
     await loadMenu();
-    setupMenuFilters();
   } catch (error) {
     console.error("Menu initialization failed:", error);
+  } finally {
+    setupMenuFilters();
   }
 }
 
