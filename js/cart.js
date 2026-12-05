@@ -223,12 +223,11 @@ details.append(name, unitPrice, controls);
   totalElement.textContent = formatCartPrice(total);
 }
 
-
 document.addEventListener("click", event => {
-  const button = event.target.closest("[data-cart-action]");
-  if (!button || button.dataset.cartAction !== "remove") return;
+  const button = event.target.closest("[data-remove-cart-item]");
+  if (!button) return;
 
-  const itemId = button.dataset.itemId;
+  const itemId = button.dataset.removeCartItem;
   const cart = getCartItems();
 
   saveCartItems(
