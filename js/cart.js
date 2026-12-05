@@ -198,7 +198,7 @@ quantityInput.className = "cart-quantity-input";
 quantityInput.min = "1";
 quantityInput.max = "20";
 quantityInput.step = "1";
-quantityInput.value = String(cartItem.quantity);
+quantityInput.value = String(item.quantity);
 quantityInput.setAttribute("aria-label", `Quantity for ${item.name}`);
 quantityInput.dataset.cartQuantity = "true";
 quantityInput.dataset.itemId = String(item.id);
