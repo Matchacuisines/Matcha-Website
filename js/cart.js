@@ -188,26 +188,34 @@ function renderCartPage() {
     unitPrice.className = "cart-unit-price";
     unitPrice.textContent = `${formatCartPrice(price)} each`;
 
+    
     const controls = document.createElement("div");
     controls.className = "cart-quantity-controls";
 
-    const minus = document.createElement("button");
-    minus.type = "button";
-    minus.textContent = "−";
-    minus.setAttribute("aria-label", `Decrease ${item.name} quantity`);
-    minus.dataset.cartAction = "decrease";
-    minus.dataset.itemId = item.id;
+    const quantityLabel = document.createElement("label");
+    quantityLabel.className = "cart-quantity-label";
+    quantityLabel.appendChild(document.createTextNode("Qty "));
 
-    const quantityText = document.createElement("span");
-    quantityText.textContent = quantity;
-    quantityText.setAttribute("aria-live", "polite");
+    const quantityInput = document.createElement("input");
+    quantityInput.type = "number";
+    quantityInput.className = "cart-quantity-input";
+    quantityInput.min = "1";
+    quantityInput.max = "20";
+    quantityInput.step = "1";
+    quantityInput.value = String(quantity);
+    quantityInput.inputMode = "numeric";
+    quantityInput.dataset.cartQuantity = "true";
+    quantityInput.dataset.itemId = item.id;
+    quantityInput.setAttribute(
+      "aria-label",
+      `Quantity of ${item.name}, maximum 20`
+    );
 
-    const plus = document.createElement("button");
-    plus.type = "button";
-    plus.textContent = "+";
-    plus.setAttribute("aria-label", `Increase ${item.name} quantity`);
-    plus.dataset.cartAction = "increase";
-    plus.dataset.itemId = item.id;
+    quantityInput.addEventListener("input", () => {
+      quantityInput.setCustomValidity("");
+    });
+
+    quantityLabel.appendChild(quantityInput);
 
     const remove = document.createElement("button");
     remove.type = "button";
@@ -216,7 +224,7 @@ function renderCartPage() {
     remove.dataset.cartAction = "remove";
     remove.dataset.itemId = item.id;
 
-    controls.append(minus, quantityText, plus, remove);
+    controls.append(quantityLabel, remove);
     details.append(name, unitPrice, controls);
 
     const linePrice = document.createElement("strong");
