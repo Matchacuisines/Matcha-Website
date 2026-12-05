@@ -1,19 +1,17 @@
+
 const siteRoot = "/Matcha-Website/";
 
 const navigationLinks = [
-  { label: "Orders", href: `${siteRoot}pages/orders.html`, flower: "❋" },
-{ label: "Cart", href: `${siteRoot}pages/cart.html`, flower: "♡" },
+  { label: "Home", href: siteRoot, flower: "✿" },
+  { label: "Menu", href: `${siteRoot}pages/menu.html`, flower: "❀" },
   {
     label: "Memberships",
     href: `${siteRoot}pages/memberships.html`,
     flower: "✿"
   },
   { label: "Orders", href: `${siteRoot}pages/orders.html`, flower: "❋" },
-{ label: "Cart", href: `${siteRoot}pages/cart.html`, flower: "♡" },
-    label: "My Profile",
-    href: `${siteRoot}pages/profile.html`,
-    flower: "❀"
-  }
+  { label: "Cart", href: `${siteRoot}pages/cart.html`, flower: "♡" },
+  { label: "My Profile", href: `${siteRoot}pages/profile.html`, flower: "❀" }
 ];
 
 function renderNavigation(currentPage = "") {
@@ -28,8 +26,8 @@ function renderNavigation(currentPage = "") {
           ${active ? 'aria-current="page"' : ""}
         >
           <span class="nav-flower" aria-hidden="true">${flower}</span>
-${label}
-${label === "Cart" ? '<span data-cart-count hidden>0</span>' : ""}
+          ${label}
+          ${label === "Cart" ? '<span data-cart-count hidden>0</span>' : ""}
         </a>
       `;
     })
@@ -49,7 +47,7 @@ ${label === "Cart" ? '<span data-cart-count hidden>0</span>' : ""}
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll("[data-site-navigation]").forEach((element) => {
+  document.querySelectorAll("[data-site-navigation]").forEach(element => {
     element.innerHTML = renderNavigation(
       element.dataset.currentPage || ""
     );
