@@ -1,4 +1,3 @@
-
 const MATCHA_CART_KEY = "matchaCuisineCart";
 
 function getCartItems() {
@@ -38,12 +37,23 @@ function updateCartCount() {
   });
 }
 
-async function addMenuItemToCart(item, button) {
+
+async function addMenuItemToCart(item, button, requestedQuantity = 1) {
   const originalText = button.textContent;
   button.disabled = true;
   button.textContent = "Adding...";
 
   try {
+    const quantityToAdd = Number(requestedQuantity);
+
+    if (
+      !Number.isInteger(quantityToAdd) ||
+      quantityToAdd < 1 ||
+      quantityToAdd > 20
+    ) {
+      throw new Error("Choose a quantity between 1 and 20.");
+    }
+
     const { data, error } = await supabaseClient.rpc(
       "get_menu_item_price",
       { p_menu_item_id: item.id }
@@ -71,8 +81,17 @@ async function addMenuItemToCart(item, button) {
       entry => String(entry.id) === String(item.id)
     );
 
+    const currentQuantity = existing
+      ? Math.min(20, Math.max(1, Number(existing.quantity) || 1))
+      : 0;
+
+    if (currentQuantity + quantityToAdd > 20) {
+      button.textContent = "Maximum 20 per item";
+      return;
+    }
+
     if (existing) {
-      existing.quantity = Number(existing.quantity || 0) + 1;
+      existing.quantity = currentQuantity + quantityToAdd;
       existing.price = price;
     } else {
       cart.push({
@@ -80,7 +99,7 @@ async function addMenuItemToCart(item, button) {
         name: item.name,
         image_url: item.image_url || "",
         price,
-        quantity: 1
+        quantity: quantityToAdd
       });
     }
 
@@ -97,7 +116,7 @@ async function addMenuItemToCart(item, button) {
 
     window.setTimeout(() => {
       button.textContent = originalText;
-    }, 1600);
+    }, 1800);
   }
 }
 
