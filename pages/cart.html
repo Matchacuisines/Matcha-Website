@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f5eb">
+  <meta name="description" content="Review your Matcha Cuisine cart and choose your favourite treats.">
+  <title>Your Cart | Matcha Cuisine</title>
+
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/style.css">
+
+  <style>
+    .cart-page {
+      width: min(900px, 90%);
+      margin: 0 auto;
+      padding: 44px 0 75px;
+    }
+
+    .cart-heading {
+      margin-bottom: 32px;
+      text-align: center;
+    }
+
+    .cart-heading .eyebrow {
+      color: #b78086;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .cart-heading h1 {
+      margin: 8px 0;
+      color: #304a35;
+      font-family: Georgia, serif;
+      font-size: clamp(2.5rem, 7vw, 4rem);
+      font-weight: 400;
+      letter-spacing: -.05em;
+      line-height: 1.15;
+    }
+
+    .cart-heading p:last-child {
+      color: #77776b;
+    }
+
+    .cart-panel {
+      padding: clamp(18px, 4vw, 34px);
+      border: 1px solid #e7dfd0;
+      border-radius: 18px;
+      background: #fffdf7;
+      box-shadow: 0 12px 35px rgb(48 74 53 / 5%);
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 86px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 18px;
+      padding: 20px 0;
+      border-bottom: 1px solid #eee7db;
+    }
+
+    .cart-item:first-child {
+      padding-top: 0;
+    }
+
+    .cart-item-image {
+      width: 86px;
+      height: 86px;
+      border-radius: 12px;
+      background: #edf0e4;
+      object-fit: contain;
+    }
+
+    .cart-item-details {
+      min-width: 0;
+    }
+
+    .cart-item h3 {
+      margin: 0 0 3px;
+      color: #304a35;
+      font-family: Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 400;
+      overflow-wrap: anywhere;
+    }
+
+    .cart-unit-price {
+      margin: 0 0 10px;
+      color: #77776b;
+      font-size: .85rem;
+    }
+
+    .cart-quantity-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .cart-quantity-controls button {
+      min-width: 30px;
+      min-height: 30px;
+      border: 1px solid #e3dfd1;
+      border-radius: 7px;
+      background: #f8f5eb;
+      color: #304a35;
+      cursor: pointer;
+    }
+
+    .cart-quantity-controls span {
+      min-width: 18px;
+      text-align: center;
+    }
+
+    .cart-quantity-controls .cart-remove {
+      width: auto;
+      padding: 3px 8px;
+      border: 0;
+      background: transparent;
+      color: #a56870;
+      text-decoration: underline;
+    }
+
+    .cart-line-price {
+      color: #304a35;
+      font-size: .92rem;
+      white-space: nowrap;
+    }
+
+    .cart-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 25px;
+      color: #304a35;
+    }
+
+    .cart-summary span {
+      color: #77776b;
+    }
+
+    .cart-summary strong {
+      font-family: Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      text-align: right;
+    }
+
+    .cart-note {
+      margin: 12px 0 0;
+      color: #77776b;
+      font-size: .82rem;
+      line-height: 1.7;
+    }
+
+    .cart-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .cart-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 45px;
+      padding: 11px 18px;
+      border: 1px solid #304a35;
+      border-radius: 7px;
+      background: #304a35;
+      color: white;
+      font-size: .9rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .cart-button-secondary {
+      border-color: #e7dfd0;
+      background: transparent;
+      color: #304a35;
+    }
+
+    .cart-empty {
+      padding: 35px 12px;
+      text-align: center;
+    }
+
+    .cart-empty h2 {
+      color: #304a35;
+      font-family: Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+    }
+
+    .cart-empty p {
+      margin: 10px auto 23px;
+      color: #77776b;
+    }
+
+    @media (max-width: 520px) {
+      .cart-page {
+        padding-top: 30px;
+      }
+
+      .cart-item {
+        grid-template-columns: 64px minmax(0, 1fr);
+        gap: 12px;
+      }
+
+      .cart-item-image {
+        width: 64px;
+        height: 64px;
+      }
+
+      .cart-line-price {
+        grid-column: 2;
+        justify-self: start;
+        margin-top: -6px;
+      }
+
+      .cart-summary {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .cart-summary strong {
+        text-align: left;
+      }
+
+      .cart-actions {
+        flex-direction: column;
+      }
+
+      .cart-actions .cart-button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div data-site-navigation data-current-page="Cart"></div>
+
+  <main class="cart-page">
+    <header class="cart-heading">
+      <p class="eyebrow">A little sweetness, saved for you</p>
+      <h1>Your Shopping Cart ♡</h1>
+      <p>Review your favourites before we prepare the next step.</p>
+    </header>
+
+    <section class="cart-panel" aria-label="Shopping cart">
+      <div data-cart-items aria-live="polite">
+        <p>Opening your cart... 🍵</p>
+      </div>
+
+      <div class="cart-summary">
+        <span>Cart total</span>
+        <strong data-cart-total>0 BBC</strong>
+      </div>
+
+      <p class="cart-note">
+        Prices are shown in BBC. This is your current cart total,
+        not a confirmed order or payment.
+      </p>
+
+      <div class="cart-actions">
+        <a class="cart-button cart-button-secondary" href="menu.html">
+          ← Continue shopping
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+
+  <script src="../js/navigation.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/cart.js"></script>
+</body>
+</html>
